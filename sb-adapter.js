@@ -1,7 +1,7 @@
 /* Adaptador: reemplaza el entorno de Claude por Supabase (base de datos, fotos, acceso del dueño). */
 (()=>{if(!window.supabase){console.warn('Supabase no cargó');return}
 const SB_URL='https://kzdyihakzohgzeyzxbff.supabase.co',SB_KEY='sb_publishable_fSIvhB_BIGUNAxTQgq_o8w_csTFCqCV';
-const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
 window.sb=sb;
 const ready=(async()=>{let{data:{session}}=await sb.auth.getSession();if(!session){const r=await sb.auth.signInAnonymously();if(r.error)console.warn(r.error);session=r.data?.session}return session})();
 const snap=rows=>({docs:rows.map(r=>({id:r.id,ref:{id:r.id},data:()=>r.data})),metadata:{}});
